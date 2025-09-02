@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Incredible India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .admin-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #f8f9fa;
+            border-left-color: #FF6B35;
+            color: #FF6B35;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: #FF6B35;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .bookings-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            color: #333;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .refresh-btn {
+            background: #FF6B35;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #F7931E;
+        }
+
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bookings-table th,
+        .bookings-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bookings-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-confirm {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .btn-cancel {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .btn-confirm:hover {
+            background: #218838;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+
+            .main-content {
+                order: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bookings-table {
+                font-size: 0.875rem;
+            }
+
+            .bookings-table th,
+            .bookings-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+        <div class="user-info">
+            <span>Welcome, <span id="adminUsername">Admin</span></span>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#" onclick="showSection('bookings')">
+                    <i class="fas fa-calendar-check"></i> Bookings
+                </a></li>
+                <li><a href="#" onclick="showSection('statistics')">
+                    <i class="fas fa-chart-bar"></i> Statistics
+                </a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="pendingBookings">0</h3>
+                        <p>Pending Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="confirmedBookings">0</h3>
+                        <p>Confirmed Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <h3 id="totalRevenue">₹0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+
+                <div class="bookings-section">
+                    <div class="section-header">
+                        <h2>Recent Bookings</h2>
+                        <button class="refresh-btn" onclick="loadBookings()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="bookingsTable">
+                        <div class="loading">Loading bookings...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings-section" style="display: none;">
+                <div class="bookings-section">
+                    <div class="section-header">
+                        <h2>All Bookings</h2>
+                        <button class="refresh-btn" onclick="loadBookings()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="allBookingsTable">
+                        <div class="loading">Loading bookings...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div id="statistics-section" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="statsTotalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="statsPendingBookings">0</h3>
+                        <p>Pending Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="statsConfirmedBookings">0</h3>
+                        <p>Confirmed Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-times-circle"></i>
+                        <h3 id="statsCancelledBookings">0</h3>
+                        <p>Cancelled Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-double"></i>
+                        <h3 id="statsCompletedBookings">0</h3>
+                        <p>Completed Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <h3 id="statsTotalRevenue">₹0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if admin is logged in
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin.html';
+        }
+
+        // Set admin username
+        document.getElementById('adminUsername').textContent = localStorage.getItem('adminUsername') || 'Admin';
+
+        // Load initial data
+        loadStatistics();
+        loadBookings();
+
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('bookings-section').style.display = 'none';
+            document.getElementById('statistics-section').style.display = 'none';
+
+            // Remove active class from all menu items
+            document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(section + '-section').style.display = 'block';
+
+            // Add active class to clicked menu item
+            event.target.classList.add('active');
+
+            // Load data for the section
+            if (section === 'statistics') {
+                loadStatistics();
+            } else if (section === 'bookings') {
+                loadBookings();
+            }
+        }
+
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/admin/statistics');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const stats = data.data;
+                    
+                    // Update dashboard stats
+                    document.getElementById('totalBookings').textContent = stats.totalBookings;
+                    document.getElementById('pendingBookings').textContent = stats.pendingBookings;
+                    document.getElementById('confirmedBookings').textContent = stats.confirmedBookings;
+                    document.getElementById('totalRevenue').textContent = `₹${stats.totalRevenue.toLocaleString()}`;
+
+                    // Update statistics section stats
+                    document.getElementById('statsTotalBookings').textContent = stats.totalBookings;
+                    document.getElementById('statsPendingBookings').textContent = stats.pendingBookings;
+                    document.getElementById('statsConfirmedBookings').textContent = stats.confirmedBookings;
+                    document.getElementById('statsCancelledBookings').textContent = stats.cancelledBookings;
+                    document.getElementById('statsCompletedBookings').textContent = stats.completedBookings;
+                    document.getElementById('statsTotalRevenue').textContent = `₹${stats.totalRevenue.toLocaleString()}`;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        async function loadBookings() {
+            const bookingsTable = document.getElementById('bookingsTable');
+            const allBookingsTable = document.getElementById('allBookingsTable');
+
+            try {
+                const response = await fetch('/api/admin/bookings');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const bookings = data.data;
+                    
+                    if (bookings.length === 0) {
+                        bookingsTable.innerHTML = '<div class="no-bookings">No bookings found</div>';
+                        allBookingsTable.innerHTML = '<div class="no-bookings">No bookings found</div>';
+                        return;
+                    }
+
+                    const tableHTML = createBookingsTable(bookings);
+                    bookingsTable.innerHTML = tableHTML;
+                    allBookingsTable.innerHTML = tableHTML;
+                } else {
+                    bookingsTable.innerHTML = '<div class="error-message">Error loading bookings</div>';
+                    allBookingsTable.innerHTML = '<div class="error-message">Error loading bookings</div>';
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                bookingsTable.innerHTML = '<div class="error-message">Network error loading bookings</div>';
+                allBookingsTable.innerHTML = '<div class="error-message">Network error loading bookings</div>';
+            }
+        }
+
+        function createBookingsTable(bookings) {
+            return `
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Booking #</th>
+                            <th>Customer</th>
+                            <th>Package</th>
+                            <th>Travel Dates</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bookings.map(booking => `
+                            <tr>
+                                <td>${booking.bookingNumber}</td>
+                                <td>
+                                    <strong>${booking.user?.name || 'N/A'}</strong><br>
+                                    <small>${booking.user?.email || 'N/A'}</small>
+                                </td>
+                                <td>${booking.package?.name || 'N/A'}</td>
+                                <td>
+                                    ${new Date(booking.travelDates.startDate).toLocaleDateString()} - 
+                                    ${new Date(booking.travelDates.endDate).toLocaleDateString()}
+                                </td>
+                                <td>₹${booking.pricing.totalAmount.toLocaleString()}</td>
+                                <td>
+                                    <span class="status-badge status-${booking.status}">
+                                        ${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        ${booking.status === 'pending' ? `
+                                            <button class="btn-confirm" onclick="confirmBooking('${booking._id}')">
+                                                <i class="fas fa-check"></i> Confirm
+                                            </button>
+                                            <button class="btn-cancel" onclick="cancelBooking('${booking._id}')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        async function confirmBooking(bookingId) {
+            if (!confirm('Are you sure you want to confirm this booking?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/bookings/${bookingId}/confirm`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Booking confirmed successfully!');
+                    loadBookings();
+                    loadStatistics();
+                } else {
+                    alert('Error confirming booking: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error confirming booking:', error);
+                alert('Network error confirming booking');
+            }
+        }
+
+        async function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/bookings/${bookingId}/cancel`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Booking cancelled successfully!');
+                    loadBookings();
+                    loadStatistics();
+                } else {
+                    alert('Error cancelling booking: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error cancelling booking:', error);
+                alert('Network error cancelling booking');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminUsername');
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+</html>

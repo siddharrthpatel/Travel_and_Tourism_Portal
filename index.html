@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incredible India - Travel & Tourism Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-om"></i>
+                <span>Incredible India</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#destinations" class="nav-link">Destinations</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#packages" class="nav-link">Packages</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#booking" class="nav-link">Book Now</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin.html" class="nav-link">Admin</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover the Magic of India</h1>
+            <p class="hero-subtitle">Experience the rich culture, heritage, and beauty of Incredible India</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('destinations')">Explore Destinations</button>
+                <button class="btn btn-secondary" onclick="scrollToBooking()">Book Now</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-elements">
+                <div class="floating-element" data-speed="2">
+                    <i class="fas fa-lotus"></i>
+                </div>
+                <div class="floating-element" data-speed="1.5">
+                    <i class="fas fa-elephant"></i>
+                </div>
+                <div class="floating-element" data-speed="2.5">
+                    <i class="fas fa-peace"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Best Destinations</h3>
+                    <p>Explore handpicked destinations across India</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Luxury Accommodation</h3>
+                    <p>Stay in premium hotels and heritage properties</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Local Cuisine</h3>
+                    <p>Taste authentic Indian flavors and spices</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe Travel</h3>
+                    <p>Your safety is our top priority</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Discover the most beautiful places in India</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="assest\images\taj_mahal.jpg" alt="Taj Mahal">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Taj Mahal</h3>
+                        <p>Agra, Uttar Pradesh</p>
+                        <div class="destination-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (2.5k reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="assest\images\pink_city.jpeg" alt="Jaipur">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Pink City</h3>
+                        <p>Jaipur, Rajasthan</p>
+                        <div class="destination-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8 (1.8k reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="assest\images\Backwaters.jpg" alt="Kerala">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Kerala Backwaters</h3>
+                        <p>Kerala</p>
+                        <div class="destination-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (3.2k reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <div class="section-header">
+                <h2>Travel Packages</h2>
+                <p>Choose from our carefully curated travel experiences</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Golden Triangle</h3>
+                        <div class="package-price">
+                            <span class="price">₹25,000</span>
+                            <span class="duration">6 Days / 5 Nights</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Delhi - Agra - Jaipur</li>
+                            <li><i class="fas fa-check"></i> Luxury Hotel Accommodation</li>
+                            <li><i class="fas fa-check"></i> Professional Guide</li>
+                            <li><i class="fas fa-check"></i> All Meals Included</li>
+                            <li><i class="fas fa-check"></i> AC Transportation</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="scrollToBooking()">Book Now</button>
+                </div>
+                <div class="package-card featured">
+                    <div class="package-badge">Most Popular</div>
+                    <div class="package-header">
+                        <h3>Kerala Backwaters</h3>
+                        <div class="package-price">
+                            <span class="price">₹35,000</span>
+                            <span class="duration">8 Days / 7 Nights</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Houseboat Experience</li>
+                            <li><i class="fas fa-check"></i> Ayurveda Treatment</li>
+                            <li><i class="fas fa-check"></i> Spice Plantation Tour</li>
+                            <li><i class="fas fa-check"></i> Kathakali Performance</li>
+                            <li><i class="fas fa-check"></i> Beach Resort Stay</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="scrollToBooking()">Book Now</button>
+                </div>
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Spiritual Journey</h3>
+                        <div class="package-price">
+                            <span class="price">₹20,000</span>
+                            <span class="duration">5 Days / 4 Nights</span>
+                        </div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Varanasi - Haridwar - Rishikesh</li>
+                            <li><i class="fas fa-check"></i> Ganga Aarti Experience</li>
+                            <li><i class="fas fa-check"></i> Yoga & Meditation</li>
+                            <li><i class="fas fa-check"></i> Temple Visits</li>
+                            <li><i class="fas fa-check"></i> River Rafting</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="scrollToBooking()">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book Your Dream Trip</h2>
+                <p>Fill out the form below to start your incredible journey</p>
+            </div>
+            <div class="booking-content">
+                <div class="booking-form-container">
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="package">Select Package *</label>
+                                <select id="package" name="package" required>
+                                    <option value="">Choose a package</option>
+                                    <option value="golden-triangle">Golden Triangle - ₹25,000</option>
+                                    <option value="kerala-backwaters">Kerala Backwaters - ₹35,000</option>
+                                    <option value="spiritual-journey">Spiritual Journey - ₹20,000</option>
+                                    <option value="goa-beach">Goa Beach Holiday - ₹28,000</option>
+                                    <option value="rajasthan-heritage">Rajasthan Heritage - ₹32,000</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelers">Number of Travelers *</label>
+                                <select id="travelers" name="travelers" required>
+                                    <option value="">Select travelers</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5 People</option>
+                                    <option value="6+">6+ People</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate">Start Date *</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate">End Date *</label>
+                                <input type="date" id="endDate" name="endDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationality *</label>
+                                <input type="text" id="nationality" name="nationality" placeholder="Enter your nationality" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accommodation">Accommodation Preference</label>
+                            <select id="accommodation" name="accommodation">
+                                <option value="standard">Standard (3 Star)</option>
+                                <option value="premium">Premium (4 Star)</option>
+                                <option value="luxury">Luxury (5 Star)</option>
+                                <option value="heritage">Heritage Property</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transportation">Transportation Preference</label>
+                            <select id="transportation" name="transportation">
+                                <option value="ac-bus">AC Bus</option>
+                                <option value="train">Train</option>
+                                <option value="flight">Flight</option>
+                                <option value="private-car">Private Car</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Any special requirements, dietary preferences, or additional requests..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the terms and conditions *
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for travel updates
+                            </label>
+                        </div>
+
+                        <div class="booking-summary" id="bookingSummary" style="display: none;">
+                            <h3>Booking Summary</h3>
+                            <div class="summary-details">
+                                <div class="summary-item">
+                                    <span>Package:</span>
+                                    <span id="summaryPackage"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Duration:</span>
+                                    <span id="summaryDuration"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Travelers:</span>
+                                    <span id="summaryTravelers"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Total Amount:</span>
+                                    <span id="summaryAmount"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Booking Request
+                        </button>
+                    </form>
+                </div>
+                <div class="booking-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Safe & Secure</h3>
+                        <p>Your personal information is protected with bank-level security. We never share your details with third parties.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Quick Response</h3>
+                        <p>We'll get back to you within 24 hours with a detailed itinerary and booking confirmation.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Our travel experts are available round the clock to assist you with any queries or concerns.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Special Offers</h3>
+                        <p>Get exclusive discounts and special deals when you book directly through our website.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Incredible India</h2>
+                    <p>India is a land of diverse cultures, ancient traditions, and breathtaking landscapes. From the snow-capped Himalayas to the pristine beaches of Goa, from the bustling cities to the serene villages, India offers an experience like no other.</p>
+                    <p>Our mission is to showcase the beauty and richness of Indian culture while providing you with unforgettable travel experiences. We believe in responsible tourism that benefits local communities and preserves our heritage.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Happy Travelers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Destinations</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="About India">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-om"></i>
+                        <span>Incredible India</span>
+                    </div>
+                    <p>Discover the magic of India with our curated travel experiences. Experience the rich culture, heritage, and beauty of this incredible country.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Popular Destinations</h4>
+                    <ul>
+                        <li><a href="#">Taj Mahal</a></li>
+                        <li><a href="#">Jaipur</a></li>
+                        <li><a href="#">Kerala</a></li>
+                        <li><a href="#">Varanasi</a></li>
+                        <li><a href="#">Goa</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Incredible India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
